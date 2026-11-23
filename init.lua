@@ -176,6 +176,20 @@ vim.o.confirm = true
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+
+-- Unity development commands
+vim.keymap.set('n', '<leader>us', '<cmd>Ustatus<CR>', {
+  desc = 'Unity project status',
+})
+
+vim.keymap.set('n', '<leader>uy', '<cmd>Usync<CR>', {
+  desc = 'Unity synchronize project files',
+})
+
+vim.keymap.set('n', '<leader>uo', '<cmd>Uopen<CR>', {
+  desc = 'Open Unity Editor',
+})
+
 -- Diagnostic Config & Keymaps
 -- See :help vim.diagnostic.Opts
 vim.diagnostic.config {
@@ -266,6 +280,28 @@ rtp:prepend(lazypath)
 -- NOTE: Here is where you install your plugins.
 require('lazy').setup({
   -- NOTE: Plugins can be added via a link or github org/name. To run setup automatically, use `opts = {}`
+  {
+    'seblyng/roslyn.nvim',
+    ft = { 'cs', 'razor' },
+    config = function()
+      vim.lsp.config('roslyn', {
+        capabilities = require('blink.cmp').get_lsp_capabilities(),
+        settings = {
+          ['csharp|background_analysis'] = {
+            dotnet_analyzer_diagnostics_scope = 'fullSolution',
+            dotnet_compiler_diagnostics_scope = 'fullSolution',
+          },
+          ['csharp|completion'] = {
+            dotnet_show_completion_items_from_unimported_namespaces = true,
+          },
+        },
+      })
+      require('roslyn').setup {
+        broad_search = false,
+        lock_target = true,
+      }
+    end,
+  },
   { 'NMAC427/guess-indent.nvim', opts = {} },
   { 'OXY2DEV/markview.nvim', lazy = false },
   {
@@ -523,7 +559,15 @@ require('lazy').setup({
       -- Automatically install LSPs and related tools to stdpath for Neovim
       -- Mason must be loaded before its dependents so we need to set it up here.
       -- NOTE: `opts = {}` is the same as calling `require('mason').setup({})`
-      { 'mason-org/mason.nvim', opts = {} },
+        {
+          'mason-org/mason.nvim',
+          opts = {
+            registries = {
+              'github:mason-org/mason-registry',
+              'github:Crashdummyy/mason-registry',
+            },
+          },
+        },
       'WhoIsSethDaniel/mason-tool-installer.nvim',
 
       -- Useful status updates for LSP.
@@ -742,7 +786,7 @@ require('lazy').setup({
       --
       -- You can press `g?` for help in this menu.
       -- local ensure_installed = { 'clangd', 'pyright', 'kotlin-lsp', 'haskell-language-server' }
-      local ensure_installed = { 'clangd', 'pyright', 'kotlin-lsp' }
+      local ensure_installed = { 'clangd', 'pyright', 'kotlin-lsp', 'roslyn' }
 
       local js_tools = {
         'typescript-language-server',
@@ -998,7 +1042,7 @@ require('lazy').setup({
         'javascript', 'typescript', 'tsx', 'html', 'css', 'scss',
         'json', 'json5', 'yaml', 'toml', 'xml', 'sql', 'dockerfile',
         'lua', 'luadoc', 'luap', 'vim', 'vimdoc', 'query', 'regex',
-        'markdown', 'markdown_inline', 'diff', 'gitcommit', 'gitignore',
+        'markdown', 'markdown_inline', 'diff', 'gitcommit', 'gitignore', 'c_sharp'
       }
 
       vim.filetype.add { extension = { dts = 'dts', dtsi = 'dts', dtso = 'dts', overlay = 'dts' } }
@@ -1048,7 +1092,7 @@ require('lazy').setup({
   --    This is the easiest way to modularize your config.
   --
   --  Uncomment the following line and add your plugins to `lua/custom/plugins/*.lua` to get going.
-  -- { import = 'custom.plugins' },
+  { import = 'custom.plugins' },
   --
   -- For additional information with loading, sourcing and examples see `:help lazy.nvim-🔌-plugin-spec`
   -- Or use telescope!
