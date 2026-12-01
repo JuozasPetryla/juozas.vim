@@ -786,6 +786,7 @@ require('lazy').setup({
       --
       -- You can press `g?` for help in this menu.
       -- local ensure_installed = { 'clangd', 'pyright', 'kotlin-lsp', 'haskell-language-server' }
+      -- Remove Haskell by default
       local ensure_installed = { 'clangd', 'pyright', 'kotlin-lsp', 'roslyn' }
 
       local js_tools = {
@@ -804,7 +805,7 @@ require('lazy').setup({
         -- You can add other tools here that you want Mason to install
       })
 
-      -- Disable Haskell alsmost always
+      -- Haskell removed by default
       -- Mason uses GHCup to install Haskell Language Server.
       -- local ghcup_bin = vim.fn.expand '~/.ghcup/bin'
       -- if vim.fn.executable 'ghcup' == 0 and vim.fn.executable(ghcup_bin .. '/ghcup') == 1 then
